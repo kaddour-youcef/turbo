@@ -1,0 +1,243 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turbo"
+dynamic = ["version"]
+description = "3X faster LLM finetuning"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+keywords = ["ai", "llm",]
+authors = [
+    {email = "info@turbo.ai"},
+    {name = "Turbo AI team"},
+]
+maintainers = [
+    {name = "Youcef KADDOUR", email = "youcef.kaddour.pro@gmail.com"},
+]
+classifiers = [
+    "Programming Language :: Python",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "turbo.models._config.__version__"}
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+exclude = ["images*"]
+
+[project.optional-dependencies]
+
+
+huggingface = [
+    "transformers>=4.38.2",
+    "datasets>=2.16.0",
+    "sentencepiece>=0.2.0",
+    "tqdm",
+    "wheel>=0.42.0",
+    "numpy",
+    "accelerate>=0.26.1",
+    "trl>=0.7.9",
+    "protobuf<4.0.0",
+    "peft>=0.7.1",
+]
+ccu118only = [
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.22.post7%2Bcu118-cp39-cp39-manylinux2014_x86_64.whl ; python_version=='3.9'",
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.22.post7%2Bcu118-cp310-cp310-manylinux2014_x86_64.whl ; python_version=='3.10'",
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.22.post7%2Bcu118-cp311-cp311-manylinux2014_x86_64.whl ; python_version=='3.11'",
+]
+cu121only = [
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.22.post7-cp39-cp39-manylinux2014_x86_64.whl ; python_version=='3.9'",
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.22.post7-cp310-cp310-manylinux2014_x86_64.whl ; python_version=='3.10'",
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.22.post7-cp311-cp311-manylinux2014_x86_64.whl ; python_version=='3.11'",
+]
+cu118onlytorch211 = [
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.23%2Bcu118-cp39-cp39-manylinux2014_x86_64.whl ; python_version=='3.9'",
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.23%2Bcu118-cp310-cp310-manylinux2014_x86_64.whl ; python_version=='3.10'",
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.23%2Bcu118-cp311-cp311-manylinux2014_x86_64.whl ; python_version=='3.11'",
+]
+cu121onlytorch211 = [
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.23-cp39-cp39-manylinux2014_x86_64.whl ; python_version=='3.9'",
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.23-cp310-cp310-manylinux2014_x86_64.whl ; python_version=='3.10'",
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.23-cp311-cp311-manylinux2014_x86_64.whl ; python_version=='3.11'",
+]
+cu118onlytorch212 = [
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.23.post1%2Bcu118-cp39-cp39-manylinux2014_x86_64.whl ; python_version=='3.9'",
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.23.post1%2Bcu118-cp310-cp310-manylinux2014_x86_64.whl ; python_version=='3.10'",
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.23.post1%2Bcu118-cp311-cp311-manylinux2014_x86_64.whl ; python_version=='3.11'",
+]
+cu121onlytorch212 = [
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.23.post1-cp39-cp39-manylinux2014_x86_64.whl ; python_version=='3.9'",
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.23.post1-cp310-cp310-manylinux2014_x86_64.whl ; python_version=='3.10'",
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.23.post1-cp311-cp311-manylinux2014_x86_64.whl ; python_version=='3.11'",
+]
+cu118onlytorch220 = [
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.24%2Bcu118-cp39-cp39-manylinux2014_x86_64.whl ; python_version=='3.9'",
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.24%2Bcu118-cp310-cp310-manylinux2014_x86_64.whl ; python_version=='3.10'",
+    "xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.24%2Bcu118-cp311-cp311-manylinux2014_x86_64.whl ; python_version=='3.11'",
+]
+cu121onlytorch220 = [
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.24-cp39-cp39-manylinux2014_x86_64.whl ; python_version=='3.9'",
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.24-cp310-cp310-manylinux2014_x86_64.whl ; python_version=='3.10'",
+    "xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.24-cp311-cp311-manylinux2014_x86_64.whl ; python_version=='3.11'",
+]
+cu118 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu118only]",
+]
+cu121 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121only]",
+]
+cu118-torch211 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu118onlytorch211]",
+]
+cu121-torch211 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121onlytorch211]",
+]
+cu118-torch212 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu118onlytorch212]",
+]
+cu121-torch212 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121onlytorch212]",
+]
+cu118-torch220 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu118onlytorch220]",
+]
+cu121-torch220 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121onlytorch220]",
+]
+kaggle = [
+    "turbo[huggingface]",
+]
+kaggle-new = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+]
+conda = [
+    "turbo[huggingface]",
+]
+colab-torch211 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121onlytorch211]",
+]
+colab-ampere-torch211 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121onlytorch211]",
+    "packaging",
+    "ninja",
+    "flash-attn",
+]
+colab-torch220 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121onlytorch220]",
+]
+colab-ampere-torch220 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121onlytorch220]",
+    "packaging",
+    "ninja",
+    "flash-attn",
+]
+colab-new = [
+    "tyro",
+    "transformers>=4.38.2",
+    "datasets>=2.16.0",
+    "sentencepiece",
+    "tqdm",
+    "psutil",
+    "wheel>=0.42.0",
+    "numpy",
+    "protobuf<4.0.0",
+]
+colab-no-deps = [
+    "accelerate>=0.26.1",
+    "trl>=0.7.9",
+    "xformers",
+    "bitsandbytes",
+    "protobuf<4.0.0",
+    "peft>=0.7.1",
+]
+colab = [
+    "turbo[cu121]",
+]
+colab-ampere = [
+    "turbo[colab-ampere-torch220]",
+    "packaging",
+    "ninja",
+    "flash-attn",
+]
+cu118-ampere = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu118only]",
+    "packaging",
+    "ninja",
+    "flash-attn",
+]
+cu121-ampere = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121only]",
+    "packaging",
+    "ninja",
+    "flash-attn",
+]
+cu118-ampere-torch211 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu118onlytorch211]",
+    "packaging",
+    "ninja",
+    "flash-attn",
+]
+cu121-ampere-torch211 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121onlytorch211]",
+    "packaging",
+    "ninja",
+    "flash-attn",
+]
+cu118-ampere-torch220 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu118onlytorch220]",
+    "packaging",
+    "ninja",
+    "flash-attn",
+]
+cu121-ampere-torch220 = [
+    "turbo[huggingface]",
+    "bitsandbytes",
+    "turbo[cu121onlytorch220]",
+    "packaging",
+    "ninja",
+    "flash-attn",
+]
+[project.urls]
+homepage = "http://www.turbo.ai"
+documentation = "https://github.com/kaddour-youcef/turbo"
+repository = "https://github.com/kaddour-youcef/turbo"
